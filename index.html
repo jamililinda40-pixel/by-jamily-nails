@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>By Jamily Nails</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff6fa;
+      color: #38232e;
+    }
+
+    header {
+      background: linear-gradient(135deg, #f477a8, #d72e75);
+      color: white;
+      text-align: center;
+      padding: 35px 15px;
+    }
+
+    header h1 {
+      font-family: Georgia, serif;
+      font-size: 34px;
+      margin: 0;
+    }
+
+    header p { margin-bottom: 0; }
+
+    main {
+      max-width: 520px;
+      margin: 22px auto;
+      padding: 0 14px;
+    }
+
+    section {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 5px 18px #d72e7512;
+    }
+
+    h2 { color: #c52868; font-size: 20px; }
+
+    label {
+      display: block;
+      margin: 14px 0 6px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #efcada;
+      border-radius: 10px;
+      background: white;
+      font-size: 15px;
+    }
+
+    .horarios {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .horarios button {
+      flex: 1;
+      padding: 13px 5px;
+      background: #fff0f6;
+      color: #bd2461;
+      border: 1px solid #edb8cf;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .horarios button.selecionado {
+      background: #d72e75;
+      color: white;
+    }
+
+    button.confirmar {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px;
+      background: #d72e75;
+      color: white;
+      border: 0;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .preco {
+      color: #c52868;
+      font-weight: bold;
+    }
+
+    .aviso {
+      color: #806d78;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #806d78;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>By Jamily Nails 💗</h1>
+  <p>Suas unhas, seu momento especial ✨</p>
+</header>
+
+<main>
+  <section>
+    <h2>💅 Nossos serviços</h2>
+    <p>Postiça realista <span class="preco">R$ 30,00</span></p>
+    <p>Fibra de vidro <span class="preco">R$ 80,00</span></p>
+    <p>Banho em gel <span class="preco">R$ 45,00</span></p>
+    <p>Esmaltação em gel — pé ou mão <span class="preco">R$ 30,00</span></p>
+    <p>Esmaltação em gel — mão e pé <span class="preco">R$ 50,00</span></p>
+    <p>Pé e mão tradicional <span class="preco">R$ 35,00</span></p>
+    <p>Mão tradicional <span class="preco">R$ 20,00</span></p>
+    <p>Pé tradicional <span class="preco">R$ 20,00</span></p>
+  </section>
+
+  <section>
+    <h2>🎀 Agende seu horário</h2>
+
+    <label for="servico">Escolha seu serviço</label>
+    <select id="servico">
+      <option>Postiça realista — R$ 30,00</option>
+      <option>Fibra de vidro — R$ 80,00</option>
+      <option>Banho em gel — R$ 45,00</option>
+      <option>Esmaltação em gel — pé ou mão — R$ 30,00</option>
+      <option>Esmaltação em gel — mão e pé — R$ 50,00</option>
+      <option>Pé e mão tradicional — R$ 35,00</option>
+      <option>Mão tradicional — R$ 20,00</option>
+      <option>Pé tradicional — R$ 20,00</option>
+    </select>
+
+    <label for="data">Escolha a data</label>
+    <input type="date" id="data">
+
+    <label>Escolha um horário</label>
+    <div class="horarios">
+      <button type="button" onclick="escolher('08:00', this)">08:00</button>
+      <button type="button" onclick="escolher('14:00', this)">14:00</button>
+    </div>
+
+    <label for="nome">Seu nome</label>
+    <input id="nome" placeholder="Digite seu nome">
+
+    <button class="confirmar" onclick="agendar()">
+      Continuar agendamento 💗
+    </button>
+
+    <p id="mensagem" class="aviso"></p>
+    <p class="aviso">
+      Esta é uma demonstração. As reservas ainda não são
+      enviadas à profissional nem compartilhadas entre celulares.
+    </p>
+  </section>
+</main>
+
+<footer>
+  By Jamily Nails · Feito com carinho 💕
+</footer>
+
+<script>
+  let horario = "";
+
+  const dataInput = document.getElementById("data");
+  const hoje = new Date();
+  hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+  dataInput.min = hoje.toISOString().split("T")[0];
+
+  function escolher(h, botao) {
+    horario = h;
+
+    document.querySelectorAll(".horarios button")
+      .forEach(b => b.classList.remove("selecionado"));
+
+    botao.classList.add("selecionado");
+  }
+
+  function agendar() {
+    const nome = document.getElementById("nome").value.trim();
+    const data = dataInput.value;
+    const servico = document.getElementById("servico").value;
+    const mensagem = document.getElementById("mensagem");
+
+    if (!nome || !data || !horario) {
+      mensagem.textContent =
+        "Preencha seu nome, escolha a data e o horário.";
+      return;
+    }
+
+    mensagem.textContent =
+      "Demonstração: " + nome + ", você escolheu " +
+      servico + " para " + data + " às " + horario +
+      ". O agendamento ainda não foi confirmado. 💗";
+  }
+</script>
+
+</body>
+</html>
